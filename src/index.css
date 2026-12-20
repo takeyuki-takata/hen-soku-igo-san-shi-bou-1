@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-body);
+    background-color: #f2eee5;
+    color: #1c1a17;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior-y: contain;
+  }
+
+  button,
+  select {
+    font-family: inherit;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes stonePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rodPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes captureBurst {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+@keyframes modalIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-stone-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: stonePop 170ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-rod-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rodPop 190ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-capture-burst {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: captureBurst 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-in {
+  animation: modalIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-backdrop-in {
+  animation: backdropIn 160ms ease-out forwards;
+}
+
+/* Subtle washi paper texture using soft layered radial gradients */
+.washi-surface {
+  background-color: #f2eee5;
+  background-image:
+    radial-gradient(rgba(120, 102, 72, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stone-pop,
+  .animate-rod-pop,
+  .animate-capture-burst,
+  .animate-modal-in,
+  .animate-backdrop-in {
+    animation: none;
+  }
+}

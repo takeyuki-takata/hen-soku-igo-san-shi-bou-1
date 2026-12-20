@@ -1,0 +1,8 @@
+{
+  "name": "Remix 変則囲碁：三子棒",
+  "description": "13路盤で序盤8手に三子棒（3連結カプセル型の駒）を打ち合う変則囲碁ゲーム。CPU対戦（初級・中級・上級）、2人対戦、置き碁（互先・2子〜9子）、自動終局判定・日本ルール地計算、効果音に対応。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
